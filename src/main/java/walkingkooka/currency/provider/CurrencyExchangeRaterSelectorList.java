@@ -87,12 +87,15 @@ public final class CurrencyExchangeRaterSelectorList extends AbstractList<Curren
     @Override
     public CurrencyExchangeRaterSelectorList subList(final int from,
                                                      final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceCurrencyExchangeRaterSelectorLists(
-                this.list.subList(
-                    from,
-                    to
+        return (CurrencyExchangeRaterSelectorList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceCurrencyExchangeRaterSelectorLists(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
