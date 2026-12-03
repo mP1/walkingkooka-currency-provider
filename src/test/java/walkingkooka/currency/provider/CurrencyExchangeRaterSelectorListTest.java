@@ -25,7 +25,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class CurrencyExchangeRaterSelectorListTest implements ImmutableListTesting<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
     HasCsvStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
-    JsonNodeMarshallerTesting<CurrencyExchangeRaterSelectorList> {
+    JsonNodeMarshallerTesting2<CurrencyExchangeRaterSelectorList> {
 
     // fromStringLikeList................................................................................................
 
