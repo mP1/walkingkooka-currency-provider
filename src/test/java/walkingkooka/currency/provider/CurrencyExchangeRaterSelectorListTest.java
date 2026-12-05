@@ -25,9 +25,13 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 
@@ -36,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class CurrencyExchangeRaterSelectorListTest implements ImmutableListTesting<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
     HasCsvStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<CurrencyExchangeRaterSelectorList>,
     JsonNodeMarshallerUnmarshallerTesting<CurrencyExchangeRaterSelectorList, JsonNodeMarshallUnmarshallContext> {
 
     // fromStringLikeList................................................................................................
@@ -273,6 +279,12 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
             jsonNode,
             context
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final CurrencyExchangeRaterSelectorList currencyExchangeRaterSelectorList,
+                final JsonNodeMarshallContext context) -> context.marshall(currencyExchangeRaterSelectorList);
     }
 
     @Override
