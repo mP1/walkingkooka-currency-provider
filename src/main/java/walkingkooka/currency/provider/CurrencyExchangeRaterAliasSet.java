@@ -268,10 +268,13 @@ public final class CurrencyExchangeRaterAliasSet extends AbstractSet<CurrencyExc
         );
     }
 
-    static CurrencyExchangeRaterAliasSet unmarshall(final JsonNode node,
+    static CurrencyExchangeRaterAliasSet unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

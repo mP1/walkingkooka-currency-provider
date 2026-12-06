@@ -27,8 +27,8 @@ import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.MethodAttributes;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.CaseKind;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Arrays;
 import java.util.Set;
@@ -88,13 +88,12 @@ final public class CurrencyExchangeRaterNameTest implements PluginNameTesting<Cu
     }
 
     @Override
-    public Class<CurrencyExchangeRaterName> type() {
-        return CurrencyExchangeRaterName.class;
+    public JsonNodeUnmarshaller<CurrencyExchangeRaterName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return CurrencyExchangeRaterName::unmarshall;
     }
 
     @Override
-    public CurrencyExchangeRaterName unmarshall(final JsonNode from,
-                                                final JsonNodeUnmarshallContext context) {
-        return CurrencyExchangeRaterName.unmarshall(from, context);
+    public Class<CurrencyExchangeRaterName> type() {
+        return CurrencyExchangeRaterName.class;
     }
 }

@@ -24,13 +24,13 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -41,7 +41,7 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
     HasCsvStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<CurrencyExchangeRaterSelectorList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<CurrencyExchangeRaterSelectorList, JsonNodeMarshallUnmarshallContext> {
 
     // fromStringLikeList................................................................................................
@@ -273,18 +273,14 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
     }
 
     @Override
-    public CurrencyExchangeRaterSelectorList unmarshall(final JsonNode jsonNode,
-                                                        final JsonNodeUnmarshallContext context) {
-        return CurrencyExchangeRaterSelectorList.unmarshall(
-            jsonNode,
-            context
-        );
-    }
-
-    @Override
     public JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
         return (final CurrencyExchangeRaterSelectorList currencyExchangeRaterSelectorList,
                 final JsonNodeMarshallContext context) -> context.marshall(currencyExchangeRaterSelectorList);
+    }
+
+    @Override
+    public JsonNodeUnmarshaller<CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return CurrencyExchangeRaterSelectorList::unmarshall;
     }
 
     @Override
