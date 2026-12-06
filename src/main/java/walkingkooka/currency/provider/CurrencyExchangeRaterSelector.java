@@ -192,9 +192,14 @@ public final class CurrencyExchangeRaterSelector implements PluginSelectorLike<C
     /**
      * Factory that creates a {@link CurrencyExchangeRaterSelector} from a {@link JsonNode}.
      */
-    static CurrencyExchangeRaterSelector unmarshall(final JsonNode node,
+    static CurrencyExchangeRaterSelector unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

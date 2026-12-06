@@ -193,9 +193,14 @@ final public class CurrencyExchangeRaterName implements PluginNameLike<CurrencyE
 
     // Json.............................................................................................................
 
-    static CurrencyExchangeRaterName unmarshall(final JsonNode node,
+    static CurrencyExchangeRaterName unmarshall(final JsonNode jsonNode,
                                                 final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {
