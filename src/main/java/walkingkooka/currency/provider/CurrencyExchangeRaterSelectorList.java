@@ -26,6 +26,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -39,7 +40,8 @@ import java.util.stream.Collectors;
  */
 public final class CurrencyExchangeRaterSelectorList extends AbstractList<CurrencyExchangeRaterSelector>
     implements ImmutableListDefaults<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
-    HasCsvStringListTsvStringList {
+    HasCsvStringListTsvStringList,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static CurrencyExchangeRaterSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
         Objects.requireNonNull(stringLikeList, "stringLikeList");
@@ -137,8 +139,13 @@ public final class CurrencyExchangeRaterSelectorList extends AbstractList<Curren
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
-        return context.marshall(this.csvStringList());
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
+        return context.marshall(
+            this.csvStringList()
+        );
     }
 
     static CurrencyExchangeRaterSelectorList unmarshall(final JsonNode node,
