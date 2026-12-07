@@ -26,8 +26,7 @@ import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -40,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class CurrencyExchangeRaterSelectorListTest implements ImmutableListTesting<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
     HasCsvStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<CurrencyExchangeRaterSelectorList, JsonNodeMarshallUnmarshallContext> {
 
@@ -273,9 +272,8 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
     }
 
     @Override
-    public JsonNodeMarshaller<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final CurrencyExchangeRaterSelectorList currencyExchangeRaterSelectorList,
-                final JsonNodeMarshallContext context) -> context.marshall(currencyExchangeRaterSelectorList);
+    public CurrencyExchangeRaterSelectorList createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
