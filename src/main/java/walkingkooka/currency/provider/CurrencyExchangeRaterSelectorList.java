@@ -18,7 +18,7 @@
 package walkingkooka.currency.provider;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  */
 public final class CurrencyExchangeRaterSelectorList extends AbstractList<CurrencyExchangeRaterSelector>
     implements ImmutableListDefaults<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static CurrencyExchangeRaterSelectorList fromStringLikeList(final StringLikeList stringLikeList) {

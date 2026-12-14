@@ -19,7 +19,7 @@ package walkingkooka.currency.provider;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -37,7 +37,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyExchangeRaterSelectorListTest implements ImmutableListTesting<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
-    HasCsvStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     JsonNodeMarshallableTesting2<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>,
