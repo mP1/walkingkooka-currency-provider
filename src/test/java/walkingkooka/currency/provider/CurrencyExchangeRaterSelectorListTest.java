@@ -256,7 +256,7 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
     }
 
     @Override
-    public CurrencyExchangeRaterSelectorList createHasCsvStringListTsvStringList() {
+    public CurrencyExchangeRaterSelectorList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
