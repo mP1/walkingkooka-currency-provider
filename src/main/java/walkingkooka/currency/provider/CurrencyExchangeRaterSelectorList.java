@@ -127,7 +127,9 @@ public final class CurrencyExchangeRaterSelectorList extends AbstractList<Curren
             .setElements(
                 this.stream()
                     .map(
-                        CurrencyExchangeRaterSelector::text
+                        (CurrencyExchangeRaterSelector currencyExchangeRaterSelector) -> null == currencyExchangeRaterSelector ?
+                            "" :
+                            currencyExchangeRaterSelector.text()
                     ).collect(Collectors.toList())
             );
     }
