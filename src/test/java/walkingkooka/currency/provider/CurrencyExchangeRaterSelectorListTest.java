@@ -37,7 +37,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class CurrencyExchangeRaterSelectorListTest implements ImmutableListTesting<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<CurrencyExchangeRaterSelectorList>,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     JsonNodeMarshallableTesting2<CurrencyExchangeRaterSelectorList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>, CurrencyExchangeRaterSelectorList, JsonNodeUnmarshallContext>,
