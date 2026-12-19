@@ -235,14 +235,38 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
         );
     }
 
+    @Test
+    public void testCsvStringListWithIncludesNull() {
+        this.csvStringListAndCheck(
+            CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
+            "\"test-currency-exchange-rater-111\"\n" +
+                "\n" +
+                "\"test-different-currency-exchange-rater-222\""
+        );
+    }
+
     // HasPipeStringList................................................................................................
 
     @Test
-    public void testPipeStringListWithEmpty() {
+    public void testPipeStringList() {
         this.pipeStringListAndCheck(
             CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
                 .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
             "\"test-currency-exchange-rater-111\"|" +
+                "\"test-different-currency-exchange-rater-222\""
+        );
+    }
+
+    @Test
+    public void testPipeStringListIncludesNull() {
+        this.pipeStringListAndCheck(
+            CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
+            "\"test-currency-exchange-rater-111\"|" +
+                "|" +
                 "\"test-different-currency-exchange-rater-222\""
         );
     }
@@ -253,8 +277,10 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
     public void testSemiColonStringListWithEmpty() {
         this.semiColonStringListAndCheck(
             CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
+                .concat(null)
                 .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
             "\"test-currency-exchange-rater-111\";" +
+                ";" +
                 "\"test-different-currency-exchange-rater-222\""
         );
     }
@@ -275,6 +301,18 @@ public final class CurrencyExchangeRaterSelectorListTest implements ImmutableLis
             CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
                 .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
             "\"test-currency-exchange-rater-111\"\n" +
+                "\"test-different-currency-exchange-rater-222\""
+        );
+    }
+
+    @Test
+    public void testTsvStringListIncludesNull() {
+        this.tsvStringListAndCheck(
+            CurrencyExchangeRaterSelectorList.EMPTY.concat(CURRENCY_EXCHANGE_RATER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
+            "\"test-currency-exchange-rater-111\"\t" +
+                "\t" +
                 "\"test-different-currency-exchange-rater-222\""
         );
     }
