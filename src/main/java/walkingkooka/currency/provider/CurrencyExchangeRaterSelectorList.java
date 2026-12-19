@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  */
 public final class CurrencyExchangeRaterSelectorList extends AbstractList<CurrencyExchangeRaterSelector>
     implements ImmutableListDefaults<CurrencyExchangeRaterSelectorList, CurrencyExchangeRaterSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<CurrencyExchangeRaterSelector>,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static CurrencyExchangeRaterSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
