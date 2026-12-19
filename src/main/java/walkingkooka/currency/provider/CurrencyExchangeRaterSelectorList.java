@@ -18,6 +18,8 @@
 package walkingkooka.currency.provider;
 
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -115,17 +117,19 @@ public final class CurrencyExchangeRaterSelectorList extends AbstractList<Curren
 
     private final List<CurrencyExchangeRaterSelector> list;
 
-    // HasCsvString.....................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
-    /**
-     * Returns a {@link CsvStringList}, with each value a single {@link CurrencyExchangeRaterSelector} after converting to CSV.
-     */
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.list,
-            CurrencyExchangeRaterSelector::text
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        CurrencyExchangeRaterSelector::text
+                    ).collect(Collectors.toList())
+            );
     }
 
     // json.............................................................................................................
